@@ -21,25 +21,6 @@
 		});
 	});
 
-	let works3 = $derived.by(() => {
-		if (!data.data) {
-			return [];
-		}
-
-		let works = [];
-		let count = 0;
-		for (let work of data.data.workList) {
-			if (count == 3) {
-				break;
-			}
-
-			works.push(work);
-			count++;
-		}
-
-		return works;
-	});
-
 	let { data }: { data: PageData } = $props();
 </script>
 
@@ -78,9 +59,13 @@
 			<div class="flex flex-col items-center justify-center gap-4">
 				<div class="text-xl font-light">SELECTED <span class="font-bold">WORKS</span></div>
 				<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-					{#each works3 as work (work.youtubeVideoID)}
-						<Work {work} />
-					{/each}
+					{#await data.streamedData}
+						<div></div>
+					{:then data}
+						{#each data as work (work.youtubeVideoID)}
+							<Work {work} />
+						{/each}
+					{/await}
 				</div>
 
 				<a href={resolve('works')}><ButtonPrimary>See Others</ButtonPrimary></a>

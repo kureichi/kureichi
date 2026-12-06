@@ -4,4 +4,8 @@
 	let { data } = $props();
 </script>
 
-<VideoModal workData={data.workData || null} onClose={() => goto('/works')} />
+{#await data.streamedData}
+	<VideoModal workData={null} onClose={() => goto('/works')} />
+{:then data}
+	<VideoModal workData={data.workData || null} onClose={() => goto('/works')} />
+{/await}
