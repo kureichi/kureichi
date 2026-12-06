@@ -58,9 +58,11 @@
 		<ContainerBody>
 			<div class="flex flex-col items-center justify-center gap-4">
 				<div class="text-xl font-light">SELECTED <span class="font-bold">WORKS</span></div>
-				<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+				<div class="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
 					{#await data.streamedData}
-						<div></div>
+						<Work />
+						<Work />
+						<Work />
 					{:then data}
 						{#each data as work (work.youtubeVideoID)}
 							<Work {work} />

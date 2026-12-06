@@ -36,8 +36,8 @@
 		return workList;
 	});
 
-	let mdCols = $derived(Math.min(2, works.length));
-	let lgCols = $derived(Math.min(3, works.length));
+	let mdCols = $derived(Math.min(2, works.length > 0 ? works.length : 2));
+	let lgCols = $derived(Math.min(3, works.length > 0 ? works.length : 3));
 
 	let { children, data } = $props();
 </script>
@@ -73,21 +73,27 @@
 				{/if}
 			</div>
 
-			{#if works.length > 0}
-				<div
-					class="works-grid grid w-full grid-cols-1 justify-center gap-4 md:grid-cols-(--md-cols) lg:grid-cols-(--lg-cols)"
-					style="--md-cols: repeat({mdCols}, minmax(0, 1fr)); --lg-cols: repeat({lgCols}, minmax(0, 1fr))"
-				>
-					{#each works as work (work.youtubeVideoID)}
-						<Work {work} />
-					{/each}
-				</div>
-			{:else if streamResult}
+			{#if streamResult && works.length == 0}
 				<div class="flex w-full justify-center">
 					<p class="w-fit opacity-80">
 						There are a lot of things that haven't been included here yet, so please stay tuned!<br
 						/>- Kureichi
 					</p>
+				</div>
+			{:else}
+				<div
+					class="works-grid grid w-full grid-cols-1 justify-center gap-4 md:grid-cols-(--md-cols) lg:grid-cols-(--lg-cols)"
+					style="--md-cols: repeat({mdCols}, minmax(0, 1fr)); --lg-cols: repeat({lgCols}, minmax(0, 1fr))"
+				>
+					{#if works.length > 0}
+						{#each works as work (work.youtubeVideoID)}
+							<Work {work} />
+						{/each}
+					{:else}
+						<Work />
+						<Work />
+						<Work />
+					{/if}
 				</div>
 			{/if}
 		</div>

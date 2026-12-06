@@ -44,20 +44,20 @@
 
 		const result = await preloadData(href);
 		if (modalType && result.type === 'loaded' && result.status === 200) {
-			// goto(href, {
-			// 	state: {
-			// 		modal: { type: modalType, href, data: {} }
-			// 	},
-			// 	shallow: true
-			// });
+			goto('', {
+				state: {
+					modal: { type: modalType, href, data: {} }
+				},
+				shallow: true
+			});
 
 			result.data.streamedData.then((dataResult: Record<string, any>) => {
 				goto(href, {
 					state: {
 						modal: { type: modalType, href, data: dataResult }
 					},
-					shallow: true
-					// replace: true
+					shallow: true,
+					replace: true
 				});
 			});
 		} else {
