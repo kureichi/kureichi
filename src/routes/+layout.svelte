@@ -7,7 +7,7 @@
 
 	import '$src/app.css';
 	import HashListener from '$components/hash/HashListener.svelte';
-	import { goto, preloadData } from '$app/navigation';
+	import { goto, preloadData, pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import VideoModal from '$components/modal/VideoModal.svelte';
 	import { type WorkType } from '$src/lib/type';
@@ -44,11 +44,21 @@
 
 		const result = await preloadData(href);
 		if (modalType && result.type === 'loaded' && result.status === 200) {
-			goto(href, {
+			goto('', {
 				state: {
-					modal: { type: modalType, href, data: result.data }
+					modal: { type: modalType, href, data: {} }
 				},
 				shallow: true
+			});
+
+			result.data.streamedData.then((dataResult: Record<string, any>) => {
+				goto(href, {
+					state: {
+						modal: { type: modalType, href, data: dataResult }
+					},
+					shallow: true,
+					replace: true
+				});
 			});
 		} else {
 			goto(href);

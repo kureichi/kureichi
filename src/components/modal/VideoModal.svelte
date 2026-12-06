@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Skeleton from '$components/skeleton/Skeleton.svelte';
+	import SkeletonText from '$components/skeleton/SkeletonText.svelte';
 	import type { WorkType } from '$src/lib/type';
 	import ModalBase from './ModalBase.svelte';
 
@@ -19,19 +21,28 @@
 			<i class="ph ph-arrow-left ph-lg"></i>
 		</button>
 		<div class="flex flex-1 overflow-hidden rounded-xl">
-			<iframe
-				class="aspect-video h-auto w-full"
-				src="https://www.youtube.com/embed/{workData?.youtubeVideoID}?autoplay=1"
-				title="YouTube video player"
-				frameborder="0"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allowfullscreen
-			></iframe>
+			{#if workData?.youtubeVideoID}
+				<iframe
+					class="aspect-video h-auto w-full"
+					src="https://www.youtube.com/embed/{workData.youtubeVideoID}?autoplay=1"
+					title="YouTube video player"
+					frameborder="0"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					referrerpolicy="strict-origin-when-cross-origin"
+					allowfullscreen
+				></iframe>
+			{:else}
+				<Skeleton class="aspect-video h-auto w-full" />
+			{/if}
 		</div>
 		<div class="flex flex-col gap-2">
-			<p class="text-xl font-medium">{workData?.name}</p>
-			<p class="text-sm text-neutral-300">{workData?.description}</p>
+			{#if workData?.name}
+				<p class="text-xl font-medium">{workData.name}</p>
+				<p class="text-sm text-neutral-300">{workData.description}</p>
+			{:else}
+				<SkeletonText class="w-full text-xl" />
+				<SkeletonText class="w-full text-sm" />
+			{/if}
 		</div>
 	</div>
 </ModalBase>
